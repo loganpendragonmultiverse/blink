@@ -1,10 +1,23 @@
 version: 2
 updates:
-  - package-ecosystem: "github-actions"
-    groups:
-      codeql:
-        patterns:
-          - "github/codeql-action*"
-    directory: "/"
-    schedule:
-      interval: weekly
+- package-ecosystem: github-actions
+  groups:
+    codeql:
+      patterns:
+      - github/codeql-action*
+      update-types:
+      - minor
+      - patch
+    actions:
+      patterns:
+      - actions/*
+      update-types:
+      - minor
+      - patch
+  directory: /
+  schedule:
+    interval: weekly
+    day: tuesday
+    time: 09:45
+    timezone: Etc/UTC
+  open-pull-requests-limit: 5
